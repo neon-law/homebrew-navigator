@@ -1,10 +1,4 @@
 class Hudson < Formula
-  MACOS_FROM_SOURCE = "no prebuilt hudson archive exists for macOS. Build it " \
-                      "from a checkout of neon-law/navigator at the release " \
-                      "you deploy: `cargo install --locked --path deploy " \
-                      "--bin hudson`. The Operating Neon Law Navigator " \
-                      "workshop walks through it.".freeze
-
   desc "Neon Law Navigator operator CLI"
   # The product page; `webapp::source_repository::NAVIGATOR_HREF` is the same
   # URL the public footer links.
@@ -14,15 +8,19 @@ class Hudson < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
-    # Navigator publishes no macOS hudson archive. Hudson is the operator CLI:
-    # operators run it rarely and already work from a checkout, so on a Mac
-    # they build it from that checkout.
     on_arm do
-      odie MACOS_FROM_SOURCE
+      url "https://github.com/neon-law/navigator/releases/download/26.11.30-rc.1/hudson-26.11.30-rc.1-macos.tar.gz"
+      sha256 "baaa5f254ca3dde3f01679073d472085ff35cfab2ef6fe3a59f1ca3bfbf07051"
     end
 
     on_intel do
-      odie MACOS_FROM_SOURCE
+      # No prebuilt archive exists for Intel macOS — `macos-latest` is Apple
+      # silicon — and this formula does not compile from source.
+      odie "no prebuilt hudson archive exists for Intel macOS, and this " \
+           "formula no longer compiles one from source. Install on Apple " \
+           "silicon or x86_64 Linux instead, or use the Linux install script " \
+           "(see docs/gitops.md's Homebrew tap section in the Navigator " \
+           "repository) inside a container or VM on this machine."
     end
   end
 
@@ -33,16 +31,20 @@ class Hudson < Formula
     end
 
     on_arm do
-      # The release publishes an x86_64 Linux hudson archive only.
-      odie "no prebuilt hudson archive exists for arm64 Linux. Install on " \
-           "x86_64 Linux, or build from a checkout of neon-law/navigator."
+      # Same reasoning as Intel macOS above: the release publishes x86_64
+      # Linux only, and there is no source-tag fallback left to compile.
+      odie "no prebuilt hudson archive exists for arm64 Linux, and this " \
+           "formula no longer compiles one from source. Install on x86_64 " \
+           "Linux or Apple silicon instead."
     end
   end
 
   def install
-    # x86_64 Linux is the one supported platform: it installs the prebuilt
-    # archive its `on_linux` block names. Nothing reaches `install` on macOS
-    # or arm64 Linux — the `odie` calls above abort before Homebrew gets here.
+    # Every supported platform now installs the same way: the one prebuilt
+    # archive its `on_macos`/`on_linux` block named. Nothing reaches `install`
+    # for Intel macOS or arm64 Linux — the `odie` calls above abort before
+    # Homebrew gets here — so there is no second branch to keep in sync with
+    # them.
     bin.install "hudson"
 
     # Stage the CLI's own license grants and notices from the release archive.
