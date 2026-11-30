@@ -283,9 +283,9 @@ jobs:
           set -euo pipefail
           brew install --formula "${TAP}/navigator"
           brew test "${TAP}/navigator"
+          brew install --formula "${TAP}/hudson"
+          brew test "${TAP}/hudson"
           if [[ "${RUNNER_OS}" == Linux ]]; then
-              brew install --formula "${TAP}/hudson"
-              brew test "${TAP}/hudson"
               brew install --formula "${TAP}/scorpio"
               brew test "${TAP}/scorpio"
           fi

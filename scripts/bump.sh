@@ -12,8 +12,8 @@
 # mirrored onto this tap any more: `deploy.yml` attaches the archives to its own
 # Release and then dispatches the tag here.
 #
-# Each formula carries digests for its published platforms. Navigator supports
-# Apple silicon macOS and x86_64 Linux. Hudson and Scorpio support x86_64 Linux.
+# Each formula carries digests for its published platforms. Navigator and
+# Hudson support Apple silicon macOS and x86_64 Linux. Scorpio supports x86_64 Linux.
 #
 # EVERY SHAPE NAVIGATOR PUBLISHES IS ACCEPTED: an ordinary `YY.M.D`, a same-day
 # `YY.M.D-hotfix.N`, and a `YY.M.D-rc.N` release candidate. Navigator publishes
@@ -287,7 +287,7 @@ bump_formula() {
 }
 
 bump_formula navigator macos linux
-bump_formula hudson linux
+bump_formula hudson macos linux
 bump_formula scorpio linux
 for name in navigator hudson scorpio; do
     cp "${workdir}/${name}.rb" "${FORMULA_DIR}/${name}.rb"
