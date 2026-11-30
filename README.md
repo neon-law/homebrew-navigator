@@ -12,7 +12,9 @@ That one line taps this repository and installs `navigator`. Upgrades come with 
 formula is bumped automatically minutes after each Navigator release, so a `brew update && brew upgrade` is always
 enough.
 
-Install the Hudson operator CLI from the same tap:
+Install the Hudson operator CLI on x86_64 Linux from the same tap. On a Mac, build it from a checkout of
+`neon-law/navigator` with `cargo install --locked --path deploy --bin hudson`; the Operating Neon Law Navigator workshop
+walks through it.
 
 ```bash
 brew install neon-law/navigator/hudson
