@@ -72,7 +72,12 @@ Both halves work standalone. Run the workflow from the Actions tab (`bump` → *
 ```bash
 scripts/bump.sh 26.8.17
 scripts/bump.sh 26.9.4-rc.1
+scripts/bump.sh 26.12.7 navigator scorpio
 ```
+
+Formula names after the tag limit the bump to those formulas. Navigator builds the macOS `hudson` archive only for a
+release dated on a Sunday, so every other release dispatches `navigator scorpio` and `hudson` stays on the last Sunday's
+release.
 
 The script patches anchored lines and then asserts the result — a structural edit to the formula that breaks the patch
 fails loudly rather than committing a formula whose URL and digest describe different releases. Edit the formula's

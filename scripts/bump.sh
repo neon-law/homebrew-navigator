@@ -6,6 +6,12 @@
 #   scripts/bump.sh 26.8.17
 #   scripts/bump.sh 26.8.20-hotfix.4
 #   scripts/bump.sh 26.9.4-rc.1
+#   scripts/bump.sh 26.12.7 navigator scorpio
+#
+# Formula names after the tag limit the bump to those formulas; with none, all
+# three move. Navigator builds the macOS `hudson` archive only for a release
+# dated on a Sunday, so every other release dispatches `navigator scorpio` and
+# `hudson.rb` stays on the last Sunday's release.
 #
 # `neon-law/navigator` is public and its own Release carries the archives, so
 # this script digests and the formula downloads straight from there. Nothing is
@@ -62,11 +68,25 @@ set -euo pipefail
 readonly REPO="neon-law/navigator"
 readonly FORMULA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/Formula"
 
-if [[ "$#" -ne 1 ]]; then
-    echo "usage: scripts/bump.sh <YY.M.D>" >&2
+if [[ "$#" -lt 1 ]]; then
+    echo "usage: scripts/bump.sh <YY.M.D> [navigator] [hudson] [scorpio]" >&2
     exit 2
 fi
 readonly TAG="$1"
+shift
+formulas=("$@")
+if [[ "${#formulas[@]}" -eq 0 ]]; then
+    formulas=(navigator hudson scorpio)
+fi
+for name in "${formulas[@]}"; do
+    case "${name}" in
+        navigator | hudson | scorpio) ;;
+        *)
+            echo "bump: '${name}' is not a formula this tap publishes" >&2
+            exit 2
+            ;;
+    esac
+done
 
 # The same shape `deploy.yml`'s `release-version` job validates, character for
 # character: two-digit year, unpadded month and day, and an OPTIONAL unpadded
@@ -286,10 +306,13 @@ bump_formula() {
     done
 }
 
-bump_formula navigator macos linux
-bump_formula hudson macos linux
-bump_formula scorpio linux
-for name in navigator hudson scorpio; do
+for name in "${formulas[@]}"; do
+    case "${name}" in
+        navigator | hudson) bump_formula "${name}" macos linux ;;
+        scorpio) bump_formula scorpio linux ;;
+    esac
+done
+for name in "${formulas[@]}"; do
     cp "${workdir}/${name}.rb" "${FORMULA_DIR}/${name}.rb"
 done
-echo "==> navigator, hudson, and scorpio now point at ${TAG}"
+echo "==> ${formulas[*]} now point at ${TAG}"
