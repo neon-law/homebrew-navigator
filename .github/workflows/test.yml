@@ -185,7 +185,8 @@ jobs:
           navigator_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/navigator.rb)"
           hudson_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/hudson.rb)"
           test -n "${hudson_version}"
-          test "${navigator_version}" = "${hudson_version}"
+          # Hudson's macOS archive is built only for a release dated on a
+          # Sunday, so hudson.rb trails navigator.rb on every other day.
           scorpio_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/scorpio.rb)"
           test "${navigator_version}" = "${scorpio_version}"
 

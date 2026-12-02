@@ -25,6 +25,11 @@ on:
         description: "Navigator release tag to point the formula at (YY.M.D, YY.M.D-hotfix.N, or YY.M.D-rc.N)"
         required: true
         type: string
+      formulas:
+        description: "Formulas to move, space-separated"
+        required: false
+        default: "navigator hudson scorpio"
+        type: string
 
 # The formula is committed by this job. That is the whole grant: no packages,
 # no id-token, and nothing that reaches the Navigator repository.
@@ -66,6 +71,8 @@ jobs:
           # it must never reach a shell as code.
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
           MANUAL_TAG: ${{ inputs.tag }}
+          DISPATCH_FORMULAS: ${{ github.event.client_payload.formulas }}
+          MANUAL_FORMULAS: ${{ inputs.formulas }}
         run: |
           set -euo pipefail
           tag="${DISPATCH_TAG:-${MANUAL_TAG:-}}"
@@ -97,13 +104,29 @@ jobs:
               echo "::error::'${tag}' is not a YY.M.D, YY.M.D-hotfix.N, or YY.M.D-rc.N release version"
               exit 1
           fi
+          # Navigator dispatches `navigator scorpio` on every release not dated
+          # on a Sunday, the only day it builds the macOS `hudson` archive. A
+          # dispatch that names no list moves all three.
+          formulas="${DISPATCH_FORMULAS:-${MANUAL_FORMULAS:-navigator hudson scorpio}}"
+          for name in ${formulas}; do
+              case "${name}" in
+                  navigator | hudson | scorpio) ;;
+                  *)
+                      echo "::error::'${name}' is not a formula this tap publishes"
+                      exit 1
+                      ;;
+              esac
+          done
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "formulas=${formulas}" >> "$GITHUB_OUTPUT"
           echo "bumping to ${tag}"
 
-      - name: rewrite all three formulas
+      - name: rewrite the dispatched formulas
         env:
           TAG: ${{ steps.release.outputs.tag }}
-        run: scripts/bump.sh "${TAG}"
+          FORMULAS: ${{ steps.release.outputs.formulas }}
+        # Word-split on purpose: one argument per formula.
+        run: scripts/bump.sh "${TAG}" ${FORMULAS}
 
       - name: show the change
         run: git --no-pager diff -- Formula/navigator.rb Formula/hudson.rb Formula/scorpio.rb
@@ -224,7 +247,7 @@ jobs:
         run: |
           set -euo pipefail
           if git diff --quiet -- Formula/navigator.rb Formula/hudson.rb Formula/scorpio.rb; then
-              echo "all three formulas already point at ${TAG} — nothing to commit"
+              echo "every dispatched formula already points at ${TAG} — nothing to commit"
               exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -232,4 +255,4 @@ jobs:
           git add Formula/navigator.rb Formula/hudson.rb Formula/scorpio.rb
           git commit --message "navigator ${TAG}"
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
-          echo "all three formulas pushed at ${TAG}"
+          echo "formulas pushed at ${TAG}"
