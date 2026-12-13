@@ -1,9 +1,9 @@
 class Scorpio < Formula
   desc "Neon Law Navigator Ephemeris CLI"
   homepage "https://www.neonlaw.com/navigator"
-  url "https://github.com/neon-law/navigator/releases/download/26.12.8/scorpio-26.12.8-linux.tar.gz"
-  version "26.12.8"
-  sha256 "a5578b7905bcba9bf6017e092b79a6926f75ad431935190123250bac1cd6aa0d"
+  url "https://github.com/neon-law/navigator/releases/download/26.12.13-rc.2/scorpio-26.12.13-rc.2-linux.tar.gz"
+  version "26.12.13-rc.2"
+  sha256 "cd52937a5656bfa73de437b958aa08bafa2e450f555092bfb3e4cdc66273a4e6"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on arch: :x86_64
