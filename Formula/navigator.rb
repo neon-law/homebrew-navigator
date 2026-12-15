@@ -40,15 +40,15 @@ class Navigator < Formula
   # The product page; `webapp::source_repository::NAVIGATOR_HREF` is the same
   # URL the public footer links.
   homepage "https://www.neonlaw.com/navigator"
-  version "26.12.14"
+  version "26.12.15-rc.2"
   # The installed CLI offers either license; the tap has its own terms.
   license any_of: ["MIT", "Apache-2.0"]
   version_scheme 1
 
   on_macos do
     on_arm do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.14/navigator-26.12.14-macos.tar.gz"
-      sha256 "8b04c646e5fe445fba7dd8928cf8a9d248451cbe033af8e2412ad359b506330d"
+      url "https://github.com/neon-law/navigator/releases/download/26.12.15-rc.2/navigator-26.12.15-rc.2-macos.tar.gz"
+      sha256 "592849aa1b559271785b63262175ea8cda8c7d319ff208257f92a6e0ab88ceb4"
     end
 
     on_intel do
@@ -64,8 +64,8 @@ class Navigator < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.14/navigator-26.12.14-linux.tar.gz"
-      sha256 "aac9b01f193020a9303cb3ae6ac6c02e7f2d08430a078f62bb1b0de17b256bde"
+      url "https://github.com/neon-law/navigator/releases/download/26.12.15-rc.2/navigator-26.12.15-rc.2-linux.tar.gz"
+      sha256 "c25cb555f227fefa9a056b1ab44f94bd136d95911493a2ae22036aedb44b6e2c"
     end
 
     on_arm do
