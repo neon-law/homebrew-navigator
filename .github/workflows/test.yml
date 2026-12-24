@@ -183,12 +183,13 @@ jobs:
           brew audit --online --except=version --formula "${TAP}/hudson"
           brew audit --online --except=version --formula "${TAP}/scorpio"
           navigator_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/navigator.rb)"
+          test -n "${navigator_version}"
+          # Hudson and Scorpio ship only in a release dated on a Sunday, so
+          # their formulas trail navigator.rb on every other day.
           hudson_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/hudson.rb)"
           test -n "${hudson_version}"
-          # Hudson's macOS archive is built only for a release dated on a
-          # Sunday, so hudson.rb trails navigator.rb on every other day.
           scorpio_version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/scorpio.rb)"
-          test "${navigator_version}" = "${scorpio_version}"
+          test -n "${scorpio_version}"
 
       # The one thing `--except=version` gave up that could actually bite. The
       # formula must SAY its version, because Homebrew's fallback is to infer
