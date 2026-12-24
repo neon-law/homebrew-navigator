@@ -85,6 +85,10 @@ class Navigator < Formula
     # them.
     bin.install "navigator"
 
+    # The macOS archive also carries the Mac app. `navigator desktop` opens it
+    # from the keg, beside `bin`.
+    prefix.install "Navigator.app" if OS.mac?
+
     # Stage the CLI's own license grants and notices from the release archive.
     prefix.install "LICENSE", "LICENSE-MIT", "LICENSE-APACHE-2", "NOTICE"
   end
@@ -97,6 +101,10 @@ class Navigator < Formula
     %w[LICENSE LICENSE-MIT LICENSE-APACHE-2 NOTICE].each do |name|
       assert_path_exists prefix/name
       refute_empty (prefix/name).read
+    end
+    if OS.mac?
+      system "/usr/bin/codesign", "--verify", "--strict", "--deep", prefix/"Navigator.app"
+      assert_match version.to_s, shell_output("#{prefix}/Navigator.app/Contents/Resources/bin/navigator --version")
     end
   end
 end
