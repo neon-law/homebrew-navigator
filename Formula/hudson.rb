@@ -3,14 +3,14 @@ class Hudson < Formula
   # The product page; `webapp::source_repository::NAVIGATOR_HREF` is the same
   # URL the public footer links.
   homepage "https://www.neonlaw.com/navigator"
-  version "26.12.20"
+  version "26.12.27"
   # The installed CLI offers either license; the tap has its own terms.
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.20/hudson-26.12.20-macos.tar.gz"
-      sha256 "c6730132b62dee010f1ea5e44136141f5c99f1e2e1354963a4ab8e1a4cfbba89"
+      url "https://github.com/neon-law/navigator/releases/download/26.12.27/hudson-26.12.27-macos.tar.gz"
+      sha256 "b5b1b61b829f790ac2c4a88915eb90e88d0eb0ae663440c53e14a616706de324"
     end
 
     on_intel do
@@ -26,8 +26,8 @@ class Hudson < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.20/hudson-26.12.20-linux.tar.gz"
-      sha256 "41b0237c16c82c90e28897974ab1a21638353ed59db1c346934e48a89099051f"
+      url "https://github.com/neon-law/navigator/releases/download/26.12.27/hudson-26.12.27-linux.tar.gz"
+      sha256 "f9b633722908fe8864bbd15951db638af255204f70aff44bd713df323a4bb3df"
     end
 
     on_arm do
