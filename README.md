@@ -1,8 +1,7 @@
 # Homebrew Navigator
 
 The Homebrew tap for the [Neon Law Navigator](https://www.neonlaw.com/navigator) CLI. The formula installs the
-prebuilt archives attached to the Releases of [`neon-law/navigator`](https://github.com/neon-law/navigator), the
-public source repository.
+prebuilt archives attached to this repository's [Releases](https://github.com/neon-law/homebrew-navigator/releases).
 
 ```bash
 brew install neon-law/navigator/navigator
@@ -50,9 +49,9 @@ stands in until it lands.
 1. Someone merges a `YY.M.D` version bump to `neon-law/navigator`'s `main` — or a `YY.M.D-hotfix.N` or
    `YY.M.D-rc.N` one is cut by hand.
 2. That repository's `deploy.yml` proves the workspace, publishes the images, and builds the CLI and `navigator-lsp`
-   archives, attaching them to its own GitHub Release.
+   archives, attaching them to this repository's GitHub Release for the tag.
 3. Its `release-homebrew-tap` job then fires a `repository_dispatch` at this repository carrying the tag only.
-4. [`.github/workflows/bump.yml`](.github/workflows/bump.yml) downloads each artifact **from the `neon-law/navigator`
+4. [`.github/workflows/bump.yml`](.github/workflows/bump.yml) downloads each artifact **from this repository's
    Release**, computes its sha256, verifies the published Hudson and Scorpio checksums, updates all three formulas, installs and tests them on the runner, and pushes them together.
 
 **The digests are computed here, from the published bytes.** The dispatch carries a tag and nothing else. A payload
