@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Point both Homebrew formulas at a `YY.M.D` release published to the public
-# Navigator repository, `neon-law/navigator`.
+# Point the Homebrew formulas at a `YY.M.D` release attached to this
+# repository, `neon-law/homebrew-navigator`.
 #
 #   scripts/bump.sh 26.8.17
 #   scripts/bump.sh 26.8.20-hotfix.4
@@ -13,10 +13,9 @@
 # dated on a Sunday, so every other release dispatches `navigator scorpio` and
 # `hudson.rb` stays on the last Sunday's release.
 #
-# `neon-law/navigator` is public and its own Release carries the archives, so
-# this script digests and the formula downloads straight from there. Nothing is
-# mirrored onto this tap any more: `deploy.yml` attaches the archives to its own
-# Release and then dispatches the tag here.
+# This repository's Releases are the public distribution host. Navigator's
+# `deploy.yml` attaches each release's archives here and then dispatches the tag,
+# so this script digests, and the formula downloads, from one place.
 #
 # Each formula carries digests for its published platforms. Navigator and
 # Hudson support Apple silicon macOS and x86_64 Linux. Scorpio supports x86_64 Linux.
@@ -65,7 +64,7 @@
 # formula with a stale digest.
 set -euo pipefail
 
-readonly REPO="neon-law/navigator"
+readonly REPO="neon-law/homebrew-navigator"
 readonly FORMULA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/Formula"
 
 if [[ "$#" -lt 1 ]]; then

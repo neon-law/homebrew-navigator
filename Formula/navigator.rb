@@ -24,8 +24,8 @@
 # that no longer explained anything.
 #
 # ONE ACQUISITION PATH: arm64 macOS and x86_64 Linux download the archive
-# `deploy.yml` attaches to the Release of the public `neon-law/navigator`
-# repository; every `url` line below names it, and `scripts/bump.sh` computes
+# Navigator's `deploy.yml` attaches to this repository's own Release for
+# the tag; every `url` line below names it, and `scripts/bump.sh` computes
 # every digest from those same bytes. Intel macOS and arm64 Linux have no
 # prebuilt archive and this formula does not compile a fallback for them — see
 # the `odie` in both `on_intel` blocks below.
@@ -47,7 +47,7 @@ class Navigator < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.31/navigator-26.12.31-macos.tar.gz"
+      url "https://github.com/neon-law/homebrew-navigator/releases/download/26.12.31/navigator-26.12.31-macos.tar.gz"
       sha256 "31c3affccfbd17888dd12983f1c4428800c424b058f75770fe94499b3e66c455"
     end
 
@@ -64,7 +64,7 @@ class Navigator < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.31/navigator-26.12.31-linux.tar.gz"
+      url "https://github.com/neon-law/homebrew-navigator/releases/download/26.12.31/navigator-26.12.31-linux.tar.gz"
       sha256 "5815512eed6c0d33cb7e3eba4516b8ae3c05cecf3ff71369deb12abc31c48754"
     end
 

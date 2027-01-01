@@ -9,7 +9,7 @@ class Hudson < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.27/hudson-26.12.27-macos.tar.gz"
+      url "https://github.com/neon-law/homebrew-navigator/releases/download/26.12.27/hudson-26.12.27-macos.tar.gz"
       sha256 "b5b1b61b829f790ac2c4a88915eb90e88d0eb0ae663440c53e14a616706de324"
     end
 
@@ -26,7 +26,7 @@ class Hudson < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/neon-law/navigator/releases/download/26.12.27/hudson-26.12.27-linux.tar.gz"
+      url "https://github.com/neon-law/homebrew-navigator/releases/download/26.12.27/hudson-26.12.27-linux.tar.gz"
       sha256 "f9b633722908fe8864bbd15951db638af255204f70aff44bd713df323a4bb3df"
     end
 
